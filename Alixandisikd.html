@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алиханды Ұр</title>
+
+<style>
+
+/* BODY */
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+}
+
+/* ГРАДИЕНТ ВОДОПАД ФОН */
+#game{
+width:100vw;
+height:100vh;
+position:relative;
+overflow:hidden;
+
+background: linear-gradient(
+270deg,
+#ff0000,
+#ff8800,
+#ffee00,
+#00ff00,
+#00ffff,
+#0000ff,
+#ff00ff
+);
+
+background-size:1400% 1400%;
+
+animation:bgMove 15s infinite;
+}
+
+/* АНИМАЦИЯ */
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+/* АТАУ */
+#title{
+
+position:absolute;
+top:10px;
+width:100%;
+text-align:center;
+font-size:40px;
+color:white;
+font-weight:bold;
+text-shadow:3px 3px 5px black;
+
+}
+
+/* ҰПАЙ */
+#score{
+
+position:absolute;
+top:70px;
+left:20px;
+font-size:30px;
+color:white;
+
+}
+
+/* РЕКОРД */
+#record{
+
+position:absolute;
+top:110px;
+left:20px;
+font-size:30px;
+color:yellow;
+
+}
+
+/* УАҚЫТ */
+#time{
+
+position:absolute;
+top:70px;
+right:20px;
+font-size:30px;
+color:white;
+
+}
+
+/* АЛИХАН */
+#enemy{
+
+position:absolute;
+font-size:100px;
+cursor:pointer;
+
+}
+
+/* БАСТАУ */
+#start{
+
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+padding:20px;
+background:green;
+color:white;
+border:none;
+
+}
+
+/* ҚАЙТА */
+#restart{
+
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:40px;
+padding:20px;
+background:red;
+color:white;
+border:none;
+display:none;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div id="title">АЛИХАНДЫ ҰР</div>
+
+<div id="score">Ұпай: 0</div>
+
+<div id="record">Рекорд: 0</div>
+
+<div id="time">Уақыт: 30</div>
+
+<div id="enemy">👦</div>
+
+<button id="start">БАСТАУ</button>
+
+<button id="restart">ҚАЙТА БАСТАУ</button>
+
+</div>
+
+<audio id="sound">
+<source src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAAAA">
+</audio>
+
+<script>
+
+/* АЙНЫМАЛЫ */
+let score=0;
+let time=30;
+let game=false;
+
+let enemy= document.getElementById("enemy");
+
+let scoreText= document.getElementById("score");
+
+let timeText= document.getElementById("time");
+
+let startBtn= document.getElementById("start");
+
+let restartBtn= document.getElementById("restart");
+
+let sound= document.getElementById("sound");
+
+let record= localStorage.getItem("record") || 0;
+
+document.getElementById("record").innerText="Рекорд: "+record;
+
+
+/* ЖЫЛЖЫТУ */
+function move(){
+
+if(!game)return;
+
+let x=Math.random()*(window.innerWidth-100);
+
+let y=Math.random()*(window.innerHeight-150);
+
+enemy.style.left=x+"px";
+
+enemy.style.top=y+"px";
+
+}
+
+setInterval(move,700);
+
+
+/* БАСУ */
+enemy.onclick=function(){
+
+if(!game)return;
+
+score++;
+
+scoreText.innerText="Ұпай: "+score;
+
+sound.play();
+
+}
+
+
+/* УАҚЫТ */
+function timer(){
+
+let t=setInterval(function(){
+
+if(!game){
+
+clearInterval(t);
+
+return;
+
+}
+
+time--;
+
+timeText.innerText="Уақыт: "+time;
+
+if(time<=0){
+
+game=false;
+
+restartBtn.style.display="block";
+
+
+/* РЕКОРД */
+if(score>record){
+
+record=score;
+
+localStorage.setItem("record",record);
+
+document.getElementById("record").innerText="Рекорд: "+record;
+
+}
+
+}
+
+},1000);
+
+}
+
+
+/* БАСТАУ */
+startBtn.onclick=function(){
+
+score=0;
+
+time=30;
+
+game=true;
+
+scoreText.innerText="Ұпай: 0";
+
+timeText.innerText="Уақыт: 30";
+
+startBtn.style.display="none";
+
+timer();
+
+}
+
+
+/* ҚАЙТА */
+restartBtn.onclick=function(){
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
