@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Кешірім</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --rose-1: #ffe3ec;
+    --rose-2: #ffc2d6;
+    --rose-3: #ff8fab;
+    --rose-deep: #e63963;
+    --sage: #4caf7d;
+    --sage-dark: #2e7d5b;
+    --coral: #ff5d73;
+    --coral-dark: #d6304a;
+    --ink: #3a2430;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    background:
+      radial-gradient(circle at 20% 15%, #fff0f5 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, #ffd4e0 0%, transparent 50%),
+      linear-gradient(160deg, var(--rose-1) 0%, var(--rose-2) 55%, var(--rose-3) 100%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    color: var(--coral);
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(214,48,74,0.25));
+    animation-name: floatUp;
+    animation-timing-function: ease-in;
+    animation-iteration-count: 1;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(-8deg) scale(0.7); opacity: 0; }
+    12%  { opacity: 0.9; }
+    50%  { transform: translateY(-55vh) translateX(var(--drift)) rotate(8deg) scale(1); }
+    88%  { opacity: 0.85; }
+    100% { transform: translateY(-115vh) translateX(var(--drift)) rotate(-6deg) scale(0.8); opacity: 0; }
+  }
+
+  .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(88vw, 380px);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 44px 28px 36px;
+    box-shadow:
+      0 20px 45px rgba(230, 57, 99, 0.18),
+      0 2px 8px rgba(230, 57, 99, 0.12),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    text-align: center;
+    z-index: 2;
+    opacity: 0;
+    animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+  @keyframes cardIn {
+    0%   { opacity: 0; transform: translate(-50%, -42%) scale(0.92); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    font-weight: 600;
+    opacity: 0.75;
+    margin-bottom: 6px;
+    animation: fadeSlide 0.7s ease 0.5s both;
+  }
+
+  h1 {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(38px, 11vw, 54px);
+    line-height: 1.05;
+    margin: 0 0 6px 0;
+    color: var(--ink);
+    animation: fadeSlide 0.7s ease 0.62s both;
+  }
+
+  p.subtitle {
+    font-size: clamp(14px, 4vw, 17px);
+    font-weight: 500;
+    margin: 0 0 30px 0;
+    color: var(--ink);
+    opacity: 0.75;
+    animation: fadeSlide 0.7s ease 0.74s both;
+  }
+
+  @keyframes fadeSlide {
+    0%   { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .buttons-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    animation: fadeSlide 0.7s ease 0.86s both;
+  }
+
+  button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(15px, 4vw, 17px);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.16);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    white-space: nowrap;
+  }
+  button:active { transform: scale(0.94); }
+
+  #yesBtn {
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    transform-origin: center center;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 6;
+  }
+  #yesBtn:hover { box-shadow: 0 10px 22px rgba(46,125,91,0.35); }
+
+  #noBtn {
+    background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+    z-index: 5;
+  }
+  #noBtn.roaming {
+    position: fixed;
+  }
+  #noBtn:hover { box-shadow: 0 10px 22px rgba(214,48,74,0.35); }
+
+  #thanks {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+    width: 88vw;
+  }
+  #thanks .big-heart {
+    font-size: 64px;
+    animation: heartPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    filter: drop-shadow(0 6px 14px rgba(214,48,74,0.35));
+  }
+  #thanks h2 {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(40px, 12vw, 60px);
+    color: var(--ink);
+    margin: 6px 0 4px;
+    animation: fadeSlide 0.6s ease 0.15s both;
+  }
+  #thanks p {
+    font-size: clamp(14px, 4vw, 16px);
+    color: var(--ink);
+    opacity: 0.7;
+    margin: 0;
+    animation: fadeSlide 0.6s ease 0.3s both;
+  }
+  @keyframes heartPop {
+    0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+    60%  { transform: scale(1.25) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="hearts"></div>
+
+  <div class="card" id="questionBlock">
+    <div class="eyebrow">дереу хат</div>
+    <h1>Гүлдарын кешірші</h1>
+    <p class="subtitle">кешіресің бе?</p>
+    <div class="buttons-row">
+      <button id="yesBtn">Ия</button>
+      <button id="noBtn">Жоқ</button>
+    </div>
+  </div>
+
+  <div id="thanks">
+    <div "big-heart">💗<div>
+    <h2>Рахмет!</h2>
+    <p>Сұлуым менің )))</p>
+  </div>
+</div>
+
+<script>
+  const heartsContainer = document.getElementById('hearts');
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '❤';
+
+    const vw = document.documentElement.clientWidth;
+    const x = Math.random() * (vw - 20);
+    const size = 10 + Math.random() * 10;
+    const duration = 6 + Math.random() * 3;
+    const drift = (Math.random() * 36 - 18) + 'px';
+
+    heart.style.left = x + 'px';
+    heart.style.fontSize = size + 'px';
+    heart.style.animationDuration = duration + 's';
+    heart.style.setProperty('--drift', drift);
+
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), duration * 1000 + 200);
+  }
+
+  setInterval(createHeart, 380);
+  for (let i = 0; i < 8; i++) setTimeout(createHeart, i * 220);
+
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const questionBlock = document.getElementById('questionBlock');
+  const thanks = document.getElementById('thanks');
+
+  let lastMove = 0;
+  let noClicks = 0;
+
+  // Safe-area insets (notch / home-indicator on iPhone) so the button
+  // never lands somewhere unreachable or hidden.
+  function getSafeInsets() {
+    const cs = getComputedStyle(document.documentElement);
+    const parse = (v) => parseFloat(v) || 0;
+    return {
+      top: parse(cs.getPropertyValue('padding-top')) || 47,   // iPhone notch fallback
+      bottom: parse(cs.getPropertyValue('padding-bottom')) || 34
+    };
+  }
+
+  function getViewport() {
+    // visualViewport is more accurate on mobile Safari (accounts for
+    // the address bar/toolbar showing or hiding).
+    if (window.visualViewport) {
+      return { w: window.visualViewport.width, h: window.visualViewport.height };
+    }
+    return { w: document.documentElement.clientWidth, h: document.documentElement.clientHeight };
+  }
+
+  function growYesButton() {
+    noClicks++;
+    const scale = Math.min(1 + noClicks * 0.18, 3.2); // cap so it never blows past the screen
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+
+  function moveNoButton() {
+    const now = Date.now();
+    if (now - lastMove < 180) return;
+    lastMove = now;
+
+    if (!noBtn.classList.contains('roaming')) {
+      // IMPORTANT: .card has a permanent CSS transform, which makes it the
+      // containing block for any position:fixed descendant (per spec).
+      // That's why the button was only jumping around inside/near the
+      // card instead of the whole screen. Fix: pull it out of the card
+      // into <body> BEFORE switching to fixed, so it's positioned
+      // relative to the real viewport.
+      const rect = noBtn.getBoundingClientRect();
+      document.body.appendChild(noBtn);
+      noBtn.classList.add('roaming');
+      noBtn.style.left = rect.left + 'px';
+      noBtn.style.top = rect.top + 'px';
+    }
+
+    growYesButton();
+
+    const margin = 12;
+    const insets = getSafeInsets();
+    const { w: vw, h: vh } = getViewport();
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const minX = margin;
+    const minY = insets.top + margin;
+    const maxX = Math.max(minX, vw - btnWidth - margin);
+    const maxY = Math.max(minY, vh - btnHeight - margin - insets.bottom);
+
+    // Pick a spot that's clearly different from where the button is now,
+    // so it always visibly "jumps" instead of sometimes landing nearby.
+    const prevX = parseFloat(noBtn.style.left) || 0;
+    const prevY = parseFloat(noBtn.style.top) || 0;
+    let x, y, tries = 0;
+    do {
+      x = minX + Math.random() * (maxX - minX);
+      y = minY + Math.random() * (maxY - minY);
+      tries++;
+    } while (tries < 8 && Math.hypot(x - prevX, y - prevY) < Math.min(vw, vh) * 0.25);
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    moveNoButton();
+  });
+  noBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    moveNoButton();
+  }, { passive: false });
+
+  window.addEventListener('resize', function() {
+    const rect = noBtn.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    let left = rect.left, top = rect.top;
+    if (left + rect.width > vw) left = Math.max(0, vw - rect.width - 15);
+    if (top + rect.height > vh) top = Math.max(0, vh - rect.height - 15);
+    noBtn.style.left = left + 'px';
+    noBtn.style.top = top + 'px';
+  });
+
+  yesBtn.addEventListener('click', function() {
+    questionBlock.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+    questionBlock.style.opacity = '0';
+    questionBlock.style.transform = 'translate(-50%, -46%) scale(0.95)';
+
+    noBtn.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    noBtn.style.opacity = '0';
+    noBtn.style.transform = (noBtn.style.transform || '') + ' scale(0.7)';
+    noBtn.style.pointerEvents = 'none';
+
+    setTimeout(() => {
+      questionBlock.style.display = 'none';
+      noBtn.style.display = 'none';
+      thanks.style.display = 'flex';
+    }, 320);
+  });
+</script>
+
+</body>
+</html>
